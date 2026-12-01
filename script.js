@@ -1,5 +1,29 @@
 const ADMISSIONS_EMAIL = 'drashiff.alii@gmail.com';
 
+// Brief MCC welcome screen; it reveals the page after loading, or immediately when skipped.
+const introLoader = document.querySelector('#intro-loader');
+if (introLoader) {
+  const introStartedAt = performance.now();
+  let introClosed = false;
+  document.body.classList.add('intro-active');
+  introLoader.hidden = false;
+
+  const closeIntro = () => {
+    if (introClosed) return;
+    introClosed = true;
+    introLoader.classList.add('is-leaving');
+    document.body.classList.remove('intro-active');
+    window.setTimeout(() => { introLoader.hidden = true; }, 700);
+  };
+  const closeAfterMinimum = () => {
+    window.setTimeout(closeIntro, Math.max(0, 4200 - (performance.now() - introStartedAt)));
+  };
+
+  if (document.readyState === 'complete') closeAfterMinimum();
+  else window.addEventListener('load', closeAfterMinimum, { once: true });
+  window.setTimeout(closeIntro, 6000);
+}
+
 const menuToggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
 menuToggle.addEventListener('click', () => {
