@@ -107,3 +107,23 @@ form.addEventListener('submit', async (event) => {
     button.disabled = false;
   }
 });
+
+// Reveal page content with a gentle upward motion as it enters the viewport.
+const revealTargets = document.querySelectorAll(
+  '.hero-copy, .hero-art, .intro-grid, .value-card, .program-heading, .program-item, .approach-photo, .approach-copy, .quote-section, .principal-card, .admissions-heading, .admissions-form, .help-desk, .quiz-promo-card, .contact-stamp, .contact-copy'
+);
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('scroll-revealed');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -28px 0px' });
+  revealTargets.forEach((element) => {
+    element.classList.add('scroll-reveal');
+    revealObserver.observe(element);
+  });
+} else {
+  revealTargets.forEach((element) => element.classList.add('scroll-revealed'));
+}
